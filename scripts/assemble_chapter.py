@@ -79,13 +79,12 @@ def main():
     title = args.title or meta["zh"]
     en_title = args.en_title or meta["en"]
 
-    pieces, footnotes, foot = [], [], 1
+    pieces, footnotes = [], []
     for key in [p.strip() for p in args.parts.split(",") if p.strip()]:
         p = WORK / "drafts" / ("ch%02d.part%s.md" % (args.chapter, key))
         if not p.exists():
             raise SystemExit("缺少分片：" + str(p))
         text = p.read_text(encoding="utf-8").strip()
-        text, foot = renumber_footnotes(text, foot)
         text, defs = extract_footnotes(text)
         footnotes.extend(defs)
         pieces.append(text)
@@ -101,9 +100,23 @@ def main():
 
     body = re.sub(r"!\[([^\n]*?)\]\((images/[^)\s]+)\)", _fix_alt, body)
     body = re.sub(r"示例\s*(\d+-\d+)", r"例 \1", body)
+    body = re.sub(r"^## 总结\s*$", "## 小结", body, flags=re.M)
     body = re.sub(r"^[ \t]*•[ \t]+", "- ", body, flags=re.M)
     body = re.sub(r"^[ \t]*•[ \t]+", "- ", body, flags=re.M)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
+
+    # 脚注全局重编号：按正文首次引用顺序，跨分片统一（含引用与定义分离的情况）
+    labels = [m.group(1) for m in re.finditer(r"\[\^([^\]]+)\](?!:)", body)]
+    labels += [re.match(r"^\[\^([^\]]+)\]", d).group(1) for d in footnotes if re.match(r"^\[\^([^\]]+)\]", d)]
+    mapping = {}
+    for lab in labels:
+        if lab not in mapping:
+            mapping[lab] = str(len(mapping) + 1)
+    body = re.sub(r"\[\^([^\]]+)\]", lambda m: "[^%s]" % mapping.get(m.group(1), m.group(1)), body)
+    footnotes = [
+        re.sub(r"^\[\^([^\]]+)\]", lambda m: "[^%s]" % mapping.get(m.group(1), m.group(1)), d)
+        for d in footnotes
+    ]
 
     counter = [0]
 
