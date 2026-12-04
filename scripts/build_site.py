@@ -210,7 +210,18 @@ def update_region(text, start, end, payload):
 
 def build_contents(book, info):
     prefix = "../"
-    chunks = []
+    chunks = [
+        "---",
+        "title: 目录",
+        "hide:",
+        "  - toc",
+        "---",
+        "",
+        "# 目录",
+        "",
+        '<p class="page-lead">按卷编排的全书章节与小节。点击章题进入正文，点击小节名直达对应段落。</p>',
+        "",
+    ]
     for vi, vol in enumerate(book["volumes"]):
         chapters = [c for c in book["chapters"] if c["vol"] == vi]
         if not chapters:

@@ -101,6 +101,24 @@ def main():
     body = re.sub(r"!\[([^\n]*?)\]\((images/[^)\s]+)\)", _fix_alt, body)
     body = re.sub(r"示例\s*(\d+-\d+)", r"例 \1", body)
     body = re.sub(r"^## 总结\s*$", "## 小结", body, flags=re.M)
+
+    section_zh = {
+        "Handling Node Outages": "处理节点停机",
+        "Knowledge, Truth, and Lies": "知识、真相与谎言",
+        "Reliability": "可靠性",
+        "Problems with Replication Lag": "复制延迟引发的问题",
+        "Weak Isolation Levels": "弱隔离级别",
+        "Unreliable Networks": "不可靠的网络",
+        "Unreliable Clocks": "不可靠的时钟",
+        "The end-to-end argument": "端到端论证",
+        "Process Pauses": "进程暂停",
+        "Response time guarantees": "响应时间保证",
+        "Byzantine Faults": "拜占庭故障",
+        "Fencing tokens": "隔离令牌",
+        "Quorums for reading and writing": "读与写的法定人数",
+    }
+    for en, zh in section_zh.items():
+        body = body.replace("「%s」" % en, "「%s」" % zh)
     body = re.sub(r"^[ \t]*•[ \t]+", "- ", body, flags=re.M)
     body = re.sub(r"^[ \t]*•[ \t]+", "- ", body, flags=re.M)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()

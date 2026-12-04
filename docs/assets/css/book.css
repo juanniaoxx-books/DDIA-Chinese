@@ -1752,6 +1752,17 @@ body {
   letter-spacing: 0.1em;
   color: var(--book-faint);
   min-width: 3.2em;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.md-typeset .toc-ch-title {
+  flex: 1 1 auto;
+}
+
+.md-typeset .toc-ch-en {
+  flex: 0 1 auto;
+  text-align: right;
 }
 
 .md-typeset .toc-ch-title {
