@@ -1,5 +1,10 @@
 # CS 教材中文译注 · 开箱即用套件
 
+> **本项目**：《数据密集型应用系统设计》（*Designing Data-Intensive Applications*，Martin Kleppmann，O'Reilly 2017）全书中文译注。
+> 共 12 章、54 节、约 28.9 万字、89 幅插图；正文源文件为根目录 `c1.md`–`c12.md`。
+> 本地预览：`.venv/bin/mkdocs serve`，浏览器打开 `http://127.0.0.1:8000/ddia/`。
+> 译文由 AI 辅助生成，逐章经过统稿、`mkdocs build --strict` 与链接检查；仅供学习交流。
+
 把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
 
 ## 一、最快路径
