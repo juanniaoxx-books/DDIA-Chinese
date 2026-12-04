@@ -4,8 +4,8 @@ book:
   edition: 2017 年第一版
   authors: Martin Kleppmann
   publisher: O'Reilly Media, 2017
-  site_url: https://example.github.io/ddia/
-  repo: ""
+  site_url: https://juanniaoxx.github.io/DDIA-Chinese/
+  repo: "https://github.com/juanniaoxx/DDIA-Chinese"
 volumes:
   - {"no": 第1卷, zh: 数据系统基础, en: Foundations of Data Systems}
   - {"no": 第2卷, zh: 分布式数据, en: Distributed Data}

@@ -2,8 +2,19 @@
 
 > **本项目**：《数据密集型应用系统设计》（*Designing Data-Intensive Applications*，Martin Kleppmann，O'Reilly 2017）全书中文译注。
 > 共 12 章、54 节、约 28.9 万字、89 幅插图；正文源文件为根目录 `c1.md`–`c12.md`。
-> 本地预览：`.venv/bin/mkdocs serve`，浏览器打开 `http://127.0.0.1:8000/ddia/`。
+> 本地预览：`.venv/bin/mkdocs serve`，浏览器打开 `http://127.0.0.1:8000/DDIA-Chinese/`。
 > 译文由 AI 辅助生成，逐章经过统稿、`mkdocs build --strict` 与链接检查；仅供学习交流。
+
+## 从章节源文件重建本站
+
+章节正文在根目录 `c1.md`–`c12.md`，插图在 `images/`。`docs/chapters/`、`docs/images/`、`docs/contents.md`、`docs/glossary.md` 都是 `build_site.py` 生成的中间产物，已加入 `.gitignore`，不随仓库提交。
+
+```bash
+.venv/bin/python scripts/build_site.py      # 生成章节页、目录、术语表、导航
+.venv/bin/mkdocs build --strict             # 构建 site/
+.venv/bin/python scripts/check_links.py     # 检查站内链接与锚点
+.venv/bin/mkdocs serve                      # 预览 http://127.0.0.1:8000/DDIA-Chinese/
+```
 
 把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
 
