@@ -1,0 +1,25 @@
+book:
+  title: 数据密集型应用系统设计
+  en_title: Designing Data-Intensive Applications
+  edition: 2017 年第一版
+  authors: Martin Kleppmann
+  publisher: O'Reilly Media, 2017
+  site_url: https://example.github.io/ddia/
+  repo: ""
+volumes:
+  - {"no": 第1卷, zh: 数据系统基础, en: Foundations of Data Systems}
+  - {"no": 第2卷, zh: 分布式数据, en: Distributed Data}
+  - {"no": 第3卷, zh: 派生数据, en: Derived Data}
+chapters:
+  - {num: 1, src: c1.md, vol: 0, zh: 可靠、可扩展与可维护的应用系统, en: "Reliable, Scalable, and Maintainable Applications"}
+  - {num: 2, src: c2.md, vol: 0, zh: 数据模型与查询语言, en: "Data Models and Query Languages"}
+  - {num: 3, src: c3.md, vol: 0, zh: 存储与检索, en: "Storage and Retrieval"}
+  - {num: 4, src: c4.md, vol: 0, zh: 编码与演化, en: "Encoding and Evolution"}
+  - {num: 5, src: c5.md, vol: 1, zh: 复制, en: "Replication"}
+  - {num: 6, src: c6.md, vol: 1, zh: 分区, en: "Partitioning"}
+  - {num: 7, src: c7.md, vol: 1, zh: 事务, en: "Transactions"}
+  - {num: 8, src: c8.md, vol: 1, zh: 分布式系统的麻烦, en: "The Trouble with Distributed Systems"}
+  - {num: 9, src: c9.md, vol: 1, zh: 一致性与共识, en: "Consistency and Consensus"}
+  - {num: 10, src: c10.md, vol: 2, zh: 批处理, en: "Batch Processing"}
+  - {num: 11, src: c11.md, vol: 2, zh: 流处理, en: "Stream Processing"}
+  - {num: 12, src: c12.md, vol: 2, zh: 数据系统的未来, en: "The Future of Data Systems"}

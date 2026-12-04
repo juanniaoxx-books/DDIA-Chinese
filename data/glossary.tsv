@@ -1,0 +1,200 @@
+en	zh	note	chapter
+data-intensive	数据密集型	以数据量、数据复杂性、数据变化速度为主要挑战，而非 CPU 算力	1
+compute-intensive	计算密集型	瓶颈主要在 CPU 算力	1
+reliability	可靠性	系统在故障面前仍能正确工作	1
+scalability	可扩展性	系统应对负载增长的能力	1
+maintainability	可维护性	系统长期被人理解、修改和运维的能力	1
+fault	故障	系统某一部件偏离其规格	1
+failure	失效	整个系统停止向用户提供所需服务	1
+fault-tolerant	容错	能够预见并应对故障	1
+resilient	有韧性	同 fault-tolerant	1
+latency	延迟	请求从发出到收到响应所经历的时间	1
+throughput	吞吐量	单位时间内处理的请求数或数据量	1
+response time	响应时间	客户端从发出请求到收到响应的时间	1
+percentile	百分位数	如 p99 表示 99% 的请求快于该值	1
+tail latency	尾延迟	高百分位（如 p99、p999）的响应时间	1
+load parameter	负载参数	用于描述系统负载的几个关键数字	1
+fan-out	扇出	一个请求需要触达的下游数量	1
+vertical scaling	垂直扩展	换更强的机器（scale up）	1
+horizontal scaling	水平扩展	增加更多机器（scale out）	1
+shared-memory architecture	共享内存架构	多处理器共享同一内存与磁盘	1
+shared-disk architecture	共享磁盘架构	多机共享磁盘阵列，各自有内存	1
+shared-nothing architecture	无共享架构	各节点独立使用 CPU、内存、磁盘	1
+operability	可操作性	让运维团队轻松保持系统运行	1
+simplicity	简单性	用好的抽象降低偶然复杂性	1
+evolvability	可演化性	让系统易于随需求变化而修改	1
+accidental complexity	偶然复杂性	并非问题本身固有、而由实现引入的复杂性	1
+essential complexity	本质复杂性	问题本身固有的复杂性	1
+abstraction	抽象	隐藏底层实现细节的接口	1
+data model	数据模型	描述数据组织方式与关系的模型	2
+query language	查询语言	用于检索和操作数据的语言	2
+relational model	关系模型	以关系（表）和元组（行）组织数据	2
+document model	文档模型	以自包含的 JSON/XML 文档组织数据	2
+graph model	图模型	以顶点和边组织数据	2
+schema	模式	数据的结构约定	2
+schemaless	无模式	读取时才解释结构（schema-on-read）	2
+declarative	声明式	只描述想要什么，不规定如何做	2
+imperative	命令式	逐步规定如何执行	2
+normalization	规范化	消除冗余，使数据只有一份权威副本	2
+denormalization	反规范化	为提高读取性能而引入冗余	2
+join	连接	把多个表中的相关行组合起来	2
+many-to-one	多对一	多个记录引用同一个实体	2
+many-to-many	多对多	两侧都可有多条记录相互关联	2
+object-relational mismatch	对象-关系不匹配	内存对象与关系表之间的阻抗失配	2
+impedance mismatch	阻抗失配	同 object-relational mismatch	2
+shredding	拆分	把文档拆成多张表以适配关系模型	2
+locality	局部性	把需要一起读取的数据放在一起	2
+schema-on-read	读时模式	结构在读取时才解释	2
+schema-on-write	写时模式	结构在写入时由数据库校验	2
+data locality	数据局部性	同 locality	2
+index	索引	加速查询的附加数据结构	3
+hash index	哈希索引	以哈希表把键映射到文件偏移	3
+SSTable	排序字符串表	按键排序的不可变段文件	3
+LSM-tree	日志结构合并树	以有序段文件和合并实现存储引擎	3
+B-tree	B 树	以固定大小页组织的平衡搜索树	3
+write amplification	写放大	一次逻辑写导致多次物理写	3
+compaction	合并	把多个段文件归并为一个	3
+tombstone	墓碑	表示删除的标记记录	3
+bloom filter	布隆过滤器	用少量内存判断键是否可能存在	3
+transaction	事务	把多个读写操作作为一个逻辑单元	7
+OLTP	联机事务处理	面向低延迟、小规模读写的交互式访问	3
+OLAP	联机分析处理	面向大规模聚合分析的访问模式	3
+data warehouse	数据仓库	从各业务系统抽取数据、供分析查询的独立库	3
+star schema	星形模式	一张事实表加多张维度表	3
+snowflake schema	雪花模式	维度表进一步规范化的星形模式	3
+fact table	事实表	记录事件及其度量值的大表	3
+dimension table	维度表	描述事实属性（谁、什么、何时、何地）的表	3
+column-oriented	列式	按列而非按行存储	3
+column compression	列压缩	利用列的相似性进行位图等压缩	3
+bitmap encoding	位图编码	为列的每个不同值建立位图	3
+materialized view	物化视图	预先计算并保存的查询结果	3
+data cube	数据立方体	按多个维度预聚合的结果	3
+encoding	编码	把内存中的数据结构转换为字节	4
+serialization	序列化	同 encoding	4
+marshalling	编组	同 encoding	4
+schema evolution	模式演化	数据结构随版本变化	4
+backward compatibility	向后兼容	新代码能读旧数据	4
+forward compatibility	向前兼容	旧代码能读新数据	4
+field tag	字段标签	二进制编码中标识字段的编号	4
+dataflow	数据流	数据在系统之间的流动方式	4
+RPC	远程过程调用	让远程调用看起来像本地函数调用	4
+REST	表述性状态转移	以 HTTP 动词和资源 URL 设计的接口风格	4
+message passing	消息传递	通过异步消息在进程间通信	4
+message broker	消息代理	暂存并转发消息的服务	4
+actor model	角色模型	以独立 actor 和消息传递构建并发系统	4
+replication	复制	在多台机器上保存同一份数据的副本	5
+replica	副本	保存数据副本的节点	5
+leader	主节点	接受写请求并把变更复制给从节点	5
+follower	从节点	从主节点拉取变更的副本	5
+synchronous replication	同步复制	主节点等待从节点确认后才向客户端返回	5
+asynchronous replication	异步复制	主节点不等待从节点确认	5
+failover	故障转移	主节点失效后由从节点接管	5
+replication log	复制日志	描述数据变更、供副本重放的日志	5
+statement-based replication	基于语句的复制	把每条写语句发给副本重放	5
+WAL	预写日志	先写日志再改数据页的持久化机制	5
+logical log	逻辑日志	以行级变更描述复制流	5
+trigger-based replication	基于触发器的复制	由应用层触发器记录并传播变更	5
+eventual consistency	最终一致性	停止写入后副本最终会收敛	5
+replication lag	复制延迟	从节点落后主节点的时间	5
+read-your-writes	读己之写	用户总能看到自己刚写入的数据	5
+monotonic reads	单调读	用户不会读到比之前更旧的数据	5
+consistent prefix reads	一致前缀读	不会看到因果顺序颠倒的写入	5
+multi-leader	多主	多个节点都可接受写入	5
+write conflict	写冲突	并发写入同一数据产生的冲突	5
+conflict resolution	冲突解决	合并或裁决并发写入	5
+last write wins	最后写入者胜	以时间戳最大者为准的冲突策略	5
+happens-before	因果先后	一个操作是否可能影响另一个操作的关系	5
+concurrent	并发	两个操作互不知晓对方	5
+causal dependency	因果依赖	后一操作依赖前一操作的结果	5
+version vector	版本向量	记录每个副本已见版本的元数据	5
+leaderless	无主	客户端直接写多个副本，无需主节点	5
+quorum	法定人数	读写所需的最小副本数	5
+read quorum	读法定人数	读操作需要等待的副本确认数	5
+write quorum	写法定人数	写操作需要等待的副本确认数	5
+sloppy quorum	宽松法定人数	主副本不可达时借用其他节点	5
+hinted handoff	提示移交	临时节点代为保存并稍后转交	5
+read repair	读修复	读时发现旧副本并回写修正	5
+anti-entropy	反熵	后台进程持续比较并修复副本差异	5
+partitioning	分区	把大数据集拆成多个子集分布到不同节点	6
+shard	分片	一个分区	6
+key range	键区间	按键的连续区间分区	6
+hash partitioning	哈希分区	按键的哈希值分区	6
+hot spot	热点	负载过度集中的分区	6
+secondary index	二级索引	非主键上的索引	6
+document-partitioned	按文档分区	二级索引与主数据放在同一分区	6
+term-partitioned	按词项分区	二级索引按索引项本身分区	6
+rebalancing	再平衡	把负载从拥挤节点迁移到其他节点	6
+request routing	请求路由	把请求转发到持有相应分区的节点	6
+service discovery	服务发现	客户端定位可用节点的机制	6
+ACID	ACID	原子性、一致性、隔离性、持久性	7
+atomicity	原子性	事务要么全部成功，要么全部不生效	7
+consistency	一致性	事务前后满足数据完整性约束	7
+isolation	隔离性	并发事务互不干扰	7
+durability	持久性	事务提交后数据不会丢失	7
+BASE	BASE	基本可用、软状态、最终一致性	7
+isolation level	隔离级别	定义事务间可见性与并发异常的强弱	7
+read committed	读已提交	只读到已提交的数据，且不读脏写	7
+snapshot isolation	快照隔离	事务从一致快照读取	7
+repeatable read	可重复读	同一事务内重复读结果不变	7
+serializable	可串行化	并发执行结果等价于某个串行顺序	7
+lost update	丢失更新	两个并发写覆盖彼此的结果	7
+write skew	写倾斜	两个事务基于同一前提写入不同对象，破坏约束	7
+phantom	幻读	查询结果集因并发插入而改变	7
+dirty read	脏读	读到未提交的数据	7
+dirty write	脏写	覆盖未提交的写入	7
+read skew	读倾斜	事务内两次读取看到不一致的状态	7
+nonrepeatable read	不可重复读	同一行在事务内被读到不同值	7
+two-phase locking	两阶段锁定	先加锁后释放，保证可串行化	7
+predicate lock	谓词锁	锁定满足查询条件的所有对象	7
+index-range lock	索引区间锁	锁定索引上的一个区间	7
+SSI	可串行化快照隔离	在快照隔离上检测串行化冲突	7
+distributed system	分布式系统	多台机器通过网络协作的系统	8
+partial failure	部分失效	系统一部分故障而其他部分仍工作	8
+unreliable network	不可靠网络	消息可能丢失、延迟、重复或乱序	8
+timeout	超时	等待一段时间后放弃并视为失败	8
+network partition	网络分区	网络故障使节点分成互不可达的组	8
+clock skew	时钟偏移	不同机器的时钟不一致	8
+monotonic clock	单调时钟	只保证单调递增、适合测时间间隔的时钟	8
+time-of-day clock	墙上时钟	与日历时间对应的时钟	8
+process pause	进程暂停	进程因 GC、调度等暂停执行	8
+Byzantine fault	拜占庭故障	节点可能发送错误或恶意消息	8
+consensus	共识	多个节点就某个值达成一致	9
+linearizability	线性一致性	系统看起来像只有一个副本，操作按实时顺序生效	9
+serializability	可串行化	同 serializable	9
+total order broadcast	全序广播	所有节点以相同顺序收到相同消息	9
+two-phase commit	两阶段提交	协调者先准备再提交的原子提交协议	9
+atomic commit	原子提交	跨多个节点的提交要么全成功要么全失败	9
+fault-tolerant consensus	容错共识	在部分节点故障时仍能达成一致	9
+membership	成员关系	哪些节点参与集群的约定	9
+coordination service	协调服务	提供锁、领导者选举、配置等原语的服务	9
+batch processing	批处理	对大量有界数据离线处理	10
+distributed filesystem	分布式文件系统	把多机磁盘组织成一个大文件系统	10
+reduce-side join	归约端连接	在 reduce 阶段把相关数据连接起来	10
+map-side join	映射端连接	在 map 阶段用已分区数据完成连接	10
+broadcast hash join	广播哈希连接	把小表复制到每个 mapper	10
+partitioned hash join	分区哈希连接	两表按同一键分区后各自连接	10
+workflow	工作流	由多个作业组成的有向无环图	10
+DAG	有向无环图	描述作业依赖关系	10
+materialization	物化	把中间结果写入磁盘	10
+stream processing	流处理	对无界事件流持续处理	11
+event stream	事件流	按时间顺序到达的事件序列	11
+log-based message broker	基于日志的消息代理	以追加日志保存并分发消息	11
+change data capture	变更数据捕获	把数据库变更转成事件流	11
+event sourcing	事件溯源	把状态变化保存为不可变事件日志	11
+stream join	流连接	在两条事件流之间做连接	11
+window	窗口	按时间或计数切分流	11
+tumbling window	滚动窗口	固定长度、互不重叠的窗口	11
+hopping window	跳跃窗口	固定长度、可重叠的窗口	11
+sliding window	滑动窗口	随事件滑动、按间隔计算的窗口	11
+exactly-once	精确一次	故障后处理结果与无故障时一致	11
+idempotent	幂等	重复执行不改变结果	11
+watermark	水位线	表示某时间点之前的事件已到齐	11
+derived data	派生数据	由其他数据计算得到的数据	12
+data integration	数据集成	让不同系统共享并组合数据	12
+unbundling	解耦	把数据库拆成可独立组合的组件	12
+end-to-end	端到端	从用户请求到最终结果整体考虑	12
+timeliness	及时性	用户能否及时看到最新数据	12
+integrity	完整性	数据没有丢失或损坏	12
+audit	审计	不依赖系统自述、独立验证数据正确性	12
+privacy	隐私	个人数据如何被收集、使用与保护	12
+predictive analytics	预测分析	用模型预测用户行为或结果	12
