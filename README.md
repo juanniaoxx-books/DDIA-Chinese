@@ -1,110 +1,80 @@
-# CS 教材中文译注 · 开箱即用套件
+# 数据密集型应用系统设计
 
-> **本项目**：《数据密集型应用系统设计》（*Designing Data-Intensive Applications*，Martin Kleppmann，O'Reilly 2017）全书中文译注。
-> 共 12 章、54 节、约 28.9 万字、89 幅插图；正文源文件为根目录 `c1.md`–`c12.md`。
-> 本地预览：`.venv/bin/mkdocs serve`，浏览器打开 `http://127.0.0.1:8000/DDIA-Chinese/`。
-> 译文由 AI 辅助生成，逐章经过统稿、`mkdocs build --strict` 与链接检查；仅供学习交流。
+**Designing Data-Intensive Applications**
 
-## 从章节源文件重建本站
+中文译注 · Martin Kleppmann · O'Reilly Media, 2017 · 第一版（2017）
 
-章节正文在根目录 `c1.md`–`c12.md`，插图在 `images/`。`docs/chapters/`、`docs/images/`、`docs/contents.md`、`docs/glossary.md` 都是 `build_site.py` 生成的中间产物，已加入 `.gitignore`，不随仓库提交。
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx.github.io/DDIA-Chinese/) · [完整目录](https://juanniaoxx.github.io/DDIA-Chinese/contents/) · [术语表](https://juanniaoxx.github.io/DDIA-Chinese/glossary/) · [GitHub 源码](https://github.com/juanniaoxx/DDIA-Chinese)
 
-```bash
-.venv/bin/python scripts/build_site.py      # 生成章节页、目录、术语表、导航
-.venv/bin/mkdocs build --strict             # 构建 site/
-.venv/bin/python scripts/check_links.py     # 检查站内链接与锚点
-.venv/bin/mkdocs serve                      # 预览 http://127.0.0.1:8000/DDIA-Chinese/
-```
+> 可靠性、可扩展性、可维护性三条主线，串起复制、分区、事务与流处理。
 
-把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
+## 导读
 
-## 一、最快路径
+DDIA 不教某个具体系统，而是提炼数据系统背后的「大想法」：可靠性、可扩展性、可维护性。全书沿数据模型与查询语言、存储与检索、编码与演化，进入复制、分区、事务、分布式系统的麻烦与一致性共识，最后讨论批处理、流处理与数据系统的未来。
 
-1. **装依赖**（只需一次）：
-   ```bash
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
+它把数据库、消息队列、缓存、批处理框架放在同一张地图上比较，解释每种设计在什么条件下成立、代价是什么。读完之后，面对「选型」和「架构评审」会更有判断力。
 
-2. **初始化项目**：把套件目录当工作区，原书 PDF 放在任意位置：
-   ```bash
-   python scripts/init_book.py --pdf "/path/book.pdf" \
-       --title "数据库系统概念" --en-title "Database System Concepts" \
-       --edition "第七版" --authors "Abraham Silberschatz 等" \
-       --publisher "McGraw-Hill, 2020" --dest .
-   ```
-   生成 `book.yml`（章与卷）、`mkdocs.yml`、`docs/`、`images/`、`work/` 等。
-   然后手工把 `book.yml` 里每章的 `zh: 第N章` 改成真正的中文标题（这是唯一必须手改的地方）。
+**适合读者**：后端与数据工程师、架构师；准备系统设计面试的读者；想建立数据系统整体地图的人。
 
-3. **把 `TRANSLATION_WORKFLOW.md` 整段交给 AI agent**，并把里面的
-   `{{PDF_PATH}}`、`{{SITE_DIR}}` 等占位符换成本项目的实际值。
-   agent 会按「抽取 → 裁图 → 切分 → 并行翻译 → 统稿 → 构建 → 提交」逐章推进。
+**阅读建议**
 
-## 二、目录结构
+- 第 1–4 章是单机数据系统的基础：模型、存储、编码。
+- 第 5–9 章是分布式核心：复制、分区、事务、故障与共识。
+- 第 10–12 章进入批处理、流处理与未来方向；每章末尾的参考文献值得顺藤摸瓜。
 
-```text
-book.yml                 卷与章的注册表（唯一的项目配置）
-mkdocs.yml               站点配置（nav 由脚本写入标记区间）
-scripts/
-  init_book.py           读 PDF 目录，生成 project 骨架
-  extract_pdf.py         按章抽取英文正文（带页码标记）
-  crop_figures.py        按图题自动裁切插图（PyMuPDF）
-  split_chapter.py       按页把一章切成若干分片
-  assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
-  build_site.py          生成章节页/目录/术语表/导航/封面统计
-  check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs、译文规范模板
-theme/                   CSS、JS、字体、页头与 404 覆写
-docs/                    站点源（首页、关于、assets、生成物）
-images/chNN/             每章插图
-data/glossary.tsv        全书术语表（en / zh / note / chapter）
-work/                    抽取的原文、译文草稿、导读（不入库）
-```
+## 内容概览
 
-## 三、逐章操作（手工版）
+第 1–12 章正文全译（3 卷）。
 
-```bash
-# 1. 抽取一章（BOOK_PDF 也可用环境变量）
-.venv/bin/python scripts/extract_pdf.py --pdf "$BOOK_PDF" --chapter 15
+| 卷 | 主题 | 范围 | 篇数 |
+| --- | --- | --- | --- |
+| 第 1 卷 | 数据系统基础 | 第 1–4 章 | 4 |
+| 第 2 卷 | 分布式数据 | 第 5–9 章 | 5 |
+| 第 3 卷 | 派生数据 | 第 10–12 章 | 3 |
 
-# 2. 裁图（生成 images/ch15/fig-15-N.png）
-.venv/bin/python scripts/crop_figures.py --pdf "$BOOK_PDF" --chapter 15
+<details>
+<summary>展开完整章目（12 篇）</summary>
 
-# 3. 切分（页码见 PDF 书签）
-.venv/bin/python scripts/split_chapter.py --chapter 15 \
-  --spec "A:718-729:15.1 概述/15.2 代价,B:730-747:15.4 排序/15.5 连接,C:748-764:其余"
+**第1卷　数据系统基础**
 
-# 4. 派单翻译（见 TRANSLATION_WORKFLOW.md 的模板），草稿写到 work/drafts/ch15.partA.md 等
+- 第 1 章　可靠、可扩展与可维护的应用系统
+- 第 2 章　数据模型与查询语言
+- 第 3 章　存储与检索
+- 第 4 章　编码与演化
 
-# 5. 写章首材料
-#    work/ch15_abstract.md（本章导读）
-#    work/ch15_intro.md（章首总述段）
-#    work/ch15_terms.tsv（新增术语，en/zh/说明）
+**第2卷　分布式数据**
 
-# 6. 统稿
-.venv/bin/python scripts/assemble_chapter.py --chapter 15 --parts A,B,C
+- 第 5 章　复制
+- 第 6 章　分区
+- 第 7 章　事务
+- 第 8 章　分布式系统的麻烦
+- 第 9 章　一致性与共识
 
-# 7. 构建
-.venv/bin/python scripts/build_site.py
-.venv/bin/mkdocs build --strict
-.venv/bin/mkdocs serve        # 预览 http://127.0.0.1:8000/<site_url 路径>/
-```
+**第3卷　派生数据**
 
-## 四、质量闸门
+- 第 10 章　批处理
+- 第 11 章　流处理
+- 第 12 章　数据系统的未来
 
-- `mkdocs build --strict` 必须零警告；
-- `python scripts/check_links.py` 无缺失链接、无缺失锚点；
-- 截图抽查：章节页顶部、一个代码块、一幅图、一处表格、页脚；
-- 术语一致性：新词不得与 `data/glossary.tsv` 冲突；
-- 每章单独 commit，便于回滚。
+</details>
 
-## 五、发布到 GitHub Pages
+## 译本特色
 
-1. 新建仓库，把目录推送到 `main`；
-2. 修改 `mkdocs.yml` 的 `site_url` 与 `extra.repo`；
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-4. 推送后 `.github/workflows/deploy.yml` 自动构建发布。
+- 三卷 12 章：数据系统基础、分布式数据、派生数据。
+- 89 幅插图与大量案例，把抽象概念落到具体系统。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx.github.io/DDIA-Chinese/glossary/)收录 199 条。
+- 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
 
-## 六、说明
+## 书库导航
 
-译文仅供学习交流，原书版权归原作者与出版方所有。请勿将整本译文用于商业用途。
+同一书架上的全部书目：
+
+| 分类 | 书目 |
+| --- | --- |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx.github.io/Linux-UNIX-/) |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx.github.io/C-Concurrency-in-Action-Chinese-Version/) · [STL源码剖析](https://juanniaoxx.github.io/STL-/) |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx.github.io/CMU15445_Book/) · **数据密集型应用系统设计** · [计算机网络：自顶向下方法](https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx.github.io/CTCI-Chinese-Version/) |
+
+## 版权说明
+
+本书译文仅供学习交流。原书版权归 Martin Kleppmann 与 O'Reilly Media, 2017 所有，请勿用于商业用途。
