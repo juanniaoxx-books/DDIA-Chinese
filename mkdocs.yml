@@ -3,7 +3,7 @@
 # 章节页、目录、术语表由 scripts/build_site.py 生成；nav 会自动写入标记区间
 # ---------------------------------------------------------------------------
 site_name: 数据密集型应用系统设计
-site_url: https://juanniaoxx.github.io/DDIA-Chinese/
+site_url: https://juanniaoxx-books.github.io/DDIA-Chinese/
 site_description: Designing Data-Intensive Applications · 中文译注
 site_author: Martin Kleppmann
 copyright: 译文仅供学习交流 · 原书版权归原作者与出版方所有
@@ -94,7 +94,7 @@ nav:
 extra:
   generator: false
   homepage: .
-  repo: https://github.com/juanniaoxx/DDIA-Chinese
+  repo: https://github.com/juanniaoxx-books/DDIA-Chinese
   # BOOKNAV:START
   booknav:
     - text: 首页

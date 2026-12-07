@@ -4,7 +4,7 @@
 
 中文译注 · Martin Kleppmann · O'Reilly Media, 2017 · 第一版（2017）
 
-[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx.github.io/DDIA-Chinese/) · [完整目录](https://juanniaoxx.github.io/DDIA-Chinese/contents/) · [术语表](https://juanniaoxx.github.io/DDIA-Chinese/glossary/) · [GitHub 源码](https://github.com/juanniaoxx/DDIA-Chinese)
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx-books.github.io/DDIA-Chinese/) · [完整目录](https://juanniaoxx-books.github.io/DDIA-Chinese/contents/) · [术语表](https://juanniaoxx-books.github.io/DDIA-Chinese/glossary/) · [GitHub 源码](https://github.com/juanniaoxx-books/DDIA-Chinese)
 
 > 可靠性、可扩展性、可维护性三条主线，串起复制、分区、事务与流处理。
 
@@ -62,7 +62,7 @@ DDIA 不教某个具体系统，而是提炼数据系统背后的「大想法」
 
 - 三卷 12 章：数据系统基础、分布式数据、派生数据。
 - 89 幅插图与大量案例，把抽象概念落到具体系统。
-- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx.github.io/DDIA-Chinese/glossary/)收录 199 条。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx-books.github.io/DDIA-Chinese/glossary/)收录 199 条。
 - 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
 
 ## 书库导航
@@ -71,9 +71,9 @@ DDIA 不教某个具体系统，而是提炼数据系统背后的「大想法」
 
 | 分类 | 书目 |
 | --- | --- |
-| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx.github.io/Linux-UNIX-/) |
-| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx.github.io/C-Concurrency-in-Action-Chinese-Version/) · [STL源码剖析](https://juanniaoxx.github.io/STL-/) |
-| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx.github.io/CMU15445_Book/) · **数据密集型应用系统设计** · [计算机网络：自顶向下方法](https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx.github.io/CTCI-Chinese-Version/) |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx-books.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx-books.github.io/APUN-Chinese/) · [Linux/UNIX 系统编程接口](https://juanniaoxx-books.github.io/Linux-UNIX-/) |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx-books.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx-books.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx-books.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx-books.github.io/C-Concurrency-in-Action-Chinese-Version/) · [STL源码剖析](https://juanniaoxx-books.github.io/STL-/) |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx-books.github.io/CMU15445_Book/) · **数据密集型应用系统设计** · [计算机网络：自顶向下方法](https://juanniaoxx-books.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx-books.github.io/CTCI-Chinese-Version/) |
 
 ## 版权说明
 
