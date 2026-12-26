@@ -32,6 +32,7 @@ theme:
         name: 切换到浅色模式
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -79,13 +80,46 @@ nav:
   - 第2卷　分布式数据:
       - 第 5 章　复制: chapters/ch05.md
       - 第 6 章　分区: chapters/ch06.md
-      - 第 7 章　事务: chapters/ch07.md
-      - 第 8 章　分布式系统的麻烦: chapters/ch08.md
-      - 第 9 章　一致性与共识: chapters/ch09.md
+      - 第 7 章　事务:
+          - "章首与导读": chapters/ch07/index.md
+          - "难以捉摸的事务概念": chapters/ch07/难以捉摸的事务概念.md
+          - "弱隔离级别": chapters/ch07/弱隔离级别.md
+          - "可串行化": chapters/ch07/可串行化.md
+          - "小结": chapters/ch07/小结.md
+      - 第 8 章　分布式系统的麻烦:
+          - "章首与导读": chapters/ch08/index.md
+          - "故障与部分失效": chapters/ch08/故障与部分失效.md
+          - "不可靠的网络": chapters/ch08/不可靠的网络.md
+          - "不可靠的时钟": chapters/ch08/不可靠的时钟.md
+          - "知识、真相与谎言": chapters/ch08/知识真相与谎言.md
+          - "小结": chapters/ch08/小结.md
+      - 第 9 章　一致性与共识:
+          - "章首与导读": chapters/ch09/index.md
+          - "一致性保证": chapters/ch09/一致性保证.md
+          - "线性一致性": chapters/ch09/线性一致性.md
+          - "顺序保证": chapters/ch09/顺序保证.md
+          - "分布式事务与共识": chapters/ch09/分布式事务与共识.md
+          - "小结": chapters/ch09/小结.md
   - 第3卷　派生数据:
-      - 第 10 章　批处理: chapters/ch10.md
-      - 第 11 章　流处理: chapters/ch11.md
-      - 第 12 章　数据系统的未来: chapters/ch12.md
+      - 第 10 章　批处理:
+          - "章首与导读": chapters/ch10/index.md
+          - "用 Unix 工具做批处理": chapters/ch10/用-unix-工具做批处理.md
+          - "MapReduce 与分布式文件系统": chapters/ch10/mapreduce-与分布式文件系统.md
+          - "超越 MapReduce": chapters/ch10/超越-mapreduce.md
+          - "小结": chapters/ch10/小结.md
+      - 第 11 章　流处理:
+          - "章首与导读": chapters/ch11/index.md
+          - "传递事件流": chapters/ch11/传递事件流.md
+          - "数据库与流": chapters/ch11/数据库与流.md
+          - "处理流": chapters/ch11/处理流.md
+          - "小结": chapters/ch11/小结.md
+      - 第 12 章　数据系统的未来:
+          - "章首与导读": chapters/ch12/index.md
+          - "数据集成": chapters/ch12/数据集成.md
+          - "解耦数据库": chapters/ch12/解耦数据库.md
+          - "追求正确性": chapters/ch12/追求正确性.md
+          - "做正确的事": chapters/ch12/做正确的事.md
+          - "小结": chapters/ch12/小结.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
@@ -122,3 +156,4 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/chapter-redirect.js
