@@ -412,7 +412,17 @@ def rewrite_document(text: str, path: Path, **context) -> str:
     lines = text.splitlines(keepends=True)
     out = []
     fence = None
-    for line in lines:
+    in_frontmatter = False
+    for index, line in enumerate(lines):
+        if index == 0 and line.strip() == "---":
+            in_frontmatter = True
+            out.append(line)
+            continue
+        if in_frontmatter:
+            out.append(line)
+            if line.strip() == "---":
+                in_frontmatter = False
+            continue
         fence = fence_toggle(line, fence)
         if fence is not None:
             out.append(line)
